@@ -1,75 +1,97 @@
-# Wayfinder: Watch a City Think
+<div align="center">
 
-### ▶ [Open the live site](https://hamza-wesal.github.io/wayfinder/)
+# 🏙️ Wayfinder: Watch a City Think
 
-**See how machines find their way**, on the real streets of eight world cities.
+**A live 3D city where you can *see* a computer find its way.**
+Real streets and buildings. Hundreds of moving cars. No install.
 
-![Live 3D city](docs/home.png)
+## [▶ Open the live site](https://hamza-wesal.github.io/wayfinder/)
 
-## Live 3D city (home page)
+[![Live site](https://img.shields.io/badge/live-hamza--wesal.github.io-fbbf24?style=for-the-badge)](https://hamza-wesal.github.io/wayfinder/)
+![Cities](https://img.shields.io/badge/cities-8-38bdf8?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-11%20passing-34d399?style=for-the-badge)
+![Licence](https://img.shields.io/badge/code-MIT-a78bfa?style=for-the-badge)
 
-Real streets and buildings in 3D with hundreds of simulated cars, each routed with A*. Watch the yellow car
-**think** (the search spreads street by street), **find** its route and **drive** it. Click any street to send it
-there, ride along, cause a jam and watch traffic reroute, or switch city. Local time and weather are live
-(Open-Meteo, free for non-commercial use; check their terms before charging for the product). Traffic is
-simulated, not measured.
+[![Wayfinder demo: a 3D city with moving traffic](docs/demo.gif)](https://hamza-wesal.github.io/wayfinder/demo.mp4)
 
-![Four search algorithms racing through a city](docs/race.png)
+</div>
 
-## What you can do
+## ✨ Three seconds to understand it
 
-| View | Question it answers |
+Follow the **yellow car**:
+
+| 1 · Think 🔵 | 2 · Find 🟡 | 3 · Drive 🚕 |
+|:-:|:-:|:-:|
+| A wave spreads street by street as the computer searches | The fastest route lights up | The car drives it through live traffic |
+
+**Click any street** to send it there. **Ride along** with it. **Cause a jam** and watch traffic find another way.
+
+## 🧪 The Lab: four ways to experiment
+
+### 🏁 Algorithm race
+Four search algorithms, one trip, side by side. Which does the least work? Which takes a worse route to save time?
+
+![Four search algorithms racing in New Delhi](docs/race.png)
+
+<table>
+<tr>
+<td width="50%"><h3>⏱️ Reach</h3>How far can you walk, cycle or drive in N minutes?<br><br><img src="docs/reach.png" alt="Travel time map of Paris"></td>
+<td width="50%"><h3>🚧 Break the city</h3>Close a busy road. How many trips get slower, or become impossible?<br><br><img src="docs/break.png" alt="Road closure in London"></td>
+</tr>
+</table>
+
+### 🧬 City fingerprints
+Which way do a city's streets point? New York is a cross. Tokyo is a puffball.
+
+![Street orientation charts for eight cities](docs/fingerprints.png)
+
+## 🎓 Who it's for
+
+| | |
 |---|---|
-| **Race** | Which search algorithm finds the route with the least work, and which one trades away route quality for speed? |
-| **Reach** | How far can you walk, cycle or drive in N minutes? |
-| **Break the city** | Which street can the city not live without? Close it and measure the damage. |
-| **City fingerprints** | Which city is a grid and which is spaghetti? |
+| 🧒 **Kids and classrooms** | Explorer mode explains everything in plain language |
+| 🔬 **Students and researchers** | Scientist mode: definitions, seeded benchmark, CSV export |
+| 🏙️ **The curious** | See why your city is easy or hard to get around |
 
-Two reading levels: **Explorer** (plain language, for children and classrooms) and **Scientist**
-(algorithm names, definitions, a seeded benchmark of up to 100 trips with CSV export).
+## 🌍 Cities
 
-| Reach | Break the city |
-|---|---|
-| ![Isochrones](docs/reach.png) | ![Road closure](docs/break.png) |
+New York · New Delhi · Paris · Barcelona · Tokyo · London · Jaipur · Venice
 
-![City fingerprints](docs/fingerprints.png)
+## ⚙️ How it works
 
-## Run it
-
-```sh
-./run.sh          # then open http://localhost:8080
+```mermaid
+flowchart LR
+  A[OpenStreetMap] -->|Python pipeline| B[Compact street graphs<br>and building shapes]
+  B --> C[core.js<br>BFS · Dijkstra · A* · Greedy]
+  C --> D[Live 3D city<br>three.js]
+  C --> E[The Lab<br>Canvas charts]
+  W[Open-Meteo<br>live weather] --> D
 ```
 
-No install, no build step, no API keys, no tracking. The only outside request is the weather lookup. Needs Python 3 only to serve the files.
+- No framework, no build step, no server, no API keys, no tracking.
+- `npm test` checks on every city that A* matches Dijkstra's optimal route.
 
-## Put it online
+## 💻 Run it yourself
 
-`web/` is a complete static site: upload that folder to GitHub Pages, Netlify, Vercel or Cloudflare Pages.
+```sh
+git clone https://github.com/hamza-wesal/wayfinder && cd wayfinder
+./run.sh        # open http://localhost:8080
+```
 
-## How it works
+Refresh the map data: `rm web/data/*.json && python3 scripts/fetch_cities.py && python3 scripts/fetch_buildings.py`
 
-- `scripts/fetch_cities.py`: the data pipeline. Downloads OpenStreetMap streets through the Overpass API,
-  keeps the largest connected network within 1.4 km, and packs it into a small JSON graph.
-- `web/core.js`: binary-heap graph search (BFS, Dijkstra, A*, greedy best-first), sampled edge
-  betweenness, and orientation statistics. No dependencies.
-- `web/app.js`: canvas rendering and the four views.
-- `npm test`: checks on a synthetic grid and on every city (A* must match Dijkstra's optimum).
+## 📏 Honest limits
 
-Refresh the data with `rm web/data/*.json && python3 scripts/fetch_cities.py && python3 scripts/fetch_buildings.py`.
-3D rendering uses [three.js](https://threejs.org) (MIT, vendored in `web/vendor/`).
+This is for learning and exploring, **not for navigation**. Traffic is simulated, not measured. Speeds are fixed
+per road type, with no signals, turn restrictions or elevation. Some building heights are estimated, and Venice's
+cars are imaginary. City statistics describe a 1.4 km circle, not the whole city.
 
-## Honest limits
+## 🙏 Credits
 
-This teaches and explores; it is **not a navigation app**. Travel speeds are fixed per road type.
-There is no live traffic, no signals, no turn restrictions and no elevation. One-way streets are
-respected for driving and cycling. "Busiest street" means most used by 250 random shortest trips,
-not measured traffic. City statistics describe the sampled circle only, not the whole city.
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0
+- Live weather: [Open-Meteo](https://open-meteo.com/) (free for non-commercial use)
+- 3D: [three.js](https://threejs.org), MIT
+- Street orientation measure: G. Boeing, *Urban spatial order*, Applied Network Science 4, 67 (2019)
+- Built with [Claude Code](https://claude.com/claude-code)
 
-## Credits
-
-- Street data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL 1.0.
-- Orientation order follows G. Boeing, *Urban spatial order: street network orientation, configuration,
-  and entropy*, Applied Network Science 4, 67 (2019).
-- Built with [Claude Code](https://claude.com/claude-code).
-
-Code: MIT licence.
+Code is [MIT licensed](LICENSE).
