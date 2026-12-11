@@ -1,5 +1,7 @@
 # Wayfinder: Watch a City Think
 
+### ▶ [Open the live site](https://hamza-wesal.github.io/wayfinder/)
+
 **See how machines find their way**, on the real streets of eight world cities.
 
 ![Live 3D city](docs/home.png)
