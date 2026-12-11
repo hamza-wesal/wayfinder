@@ -216,7 +216,7 @@ const cam = { theta: .6, phi: .82, dist: 2150, at: new THREE.Vector3(), follow: 
 function placeCamera(dt) {
   cam.idle += dt;
   let { theta, phi, dist } = cam, goal = new THREE.Vector3();
-  if (cam.follow) { goal.copy(hero.position); dist = 330; phi = 1.0; }
+  if (cam.follow) { goal.copy(hero.position); dist = 520; phi = .55; }
   if (cam.idle > 3) cam.theta += dt * (cam.follow ? .12 : .055);
   cam.at.lerp(goal, Math.min(1, dt * 4));
   cam.d = cam.d ? cam.d + (dist * (innerWidth < innerHeight ? 1.6 : 1) - cam.d) * Math.min(1, dt * 2.5) : 3800;
