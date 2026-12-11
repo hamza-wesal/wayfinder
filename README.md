@@ -1,4 +1,4 @@
-# Wayfinder
+# Wayfinder: Watch a City Think
 
 **See how machines find their way**, on the real streets of eight world cities.
 
