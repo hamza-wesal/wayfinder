@@ -2,6 +2,16 @@
 
 **See how machines find their way**, on the real streets of eight world cities.
 
+![Live 3D city](docs/home.png)
+
+## Live 3D city (home page)
+
+Real streets and buildings in 3D with hundreds of simulated cars, each routed with A*. Watch the yellow car
+**think** (the search spreads street by street), **find** its route and **drive** it. Click any street to send it
+there, ride along, cause a jam and watch traffic reroute, or switch city. Local time and weather are live
+(Open-Meteo, free for non-commercial use; check their terms before charging for the product). Traffic is
+simulated, not measured.
+
 ![Four search algorithms racing through a city](docs/race.png)
 
 ## What you can do
@@ -28,7 +38,7 @@ Two reading levels: **Explorer** (plain language, for children and classrooms) a
 ./run.sh          # then open http://localhost:8080
 ```
 
-No install, no build step, no API keys, no tracking. Needs Python 3 only to serve the files.
+No install, no build step, no API keys, no tracking. The only outside request is the weather lookup. Needs Python 3 only to serve the files.
 
 ## Put it online
 
@@ -43,7 +53,8 @@ No install, no build step, no API keys, no tracking. Needs Python 3 only to serv
 - `web/app.js`: canvas rendering and the four views.
 - `npm test`: checks on a synthetic grid and on every city (A* must match Dijkstra's optimum).
 
-Refresh the data with `rm web/data/*.json && python3 scripts/fetch_cities.py`.
+Refresh the data with `rm web/data/*.json && python3 scripts/fetch_cities.py && python3 scripts/fetch_buildings.py`.
+3D rendering uses [three.js](https://threejs.org) (MIT, vendored in `web/vendor/`).
 
 ## Honest limits
 
