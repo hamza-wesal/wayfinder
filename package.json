@@ -1,0 +1,1 @@
+{"name":"wayfinder","private":true,"type":"module","scripts":{"test":"node --test tests/core.test.mjs","start":"./run.sh"}}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wayfinder: see how machines find their way</title>
+<meta name="description" content="Watch route-finding algorithms race through real city streets. Free, visual, for classrooms and researchers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23070b14'/><path d='M7 24 13 12l6 6 6-11' stroke='%2334d399' stroke-width='3.5' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"></span><div><h1>Wayfinder</h1><p>See how machines find their way</p></div></div>
+  <nav id="tabs" aria-label="Views">
+    <button data-tab="race">Race</button>
+    <button data-tab="reach">Reach</button>
+    <button data-tab="break">Break the city</button>
+    <button data-tab="dna">City fingerprints</button>
+  </nav>
+  <div class="seg" id="level" aria-label="Explanation level"><button data-level="kid">Explorer</button><button data-level="sci">Scientist</button></div>
+</header>
+
+<section class="bar">
+  <div class="chips" id="cities"></div>
+  <div class="seg" id="modes"></div>
+</section>
+<p id="story"></p>
+
+<main>
+  <div id="stage"></div>
+  <aside id="panel"></aside>
+</main>
+
+<footer>
+  Street data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). <span id="meta"></span>
+  Travel times use fixed typical speeds, with no live traffic, signals or turn restrictions. Not for real navigation.
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
